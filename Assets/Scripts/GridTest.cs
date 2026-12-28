@@ -3,12 +3,15 @@ using UnityEngine;
 
 public class GridTest : MonoBehaviour
 {
+    [SerializeField] private BoardView boardView;
     void Start()
     {
         var random = new System.Random();
 
         Board board = new Board(8, 8);
         PrintBoard(board);
+
+        boardView.Show(board);
     }
     private void PrintBoard(Board board)
     {
