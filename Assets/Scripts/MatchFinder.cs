@@ -6,6 +6,14 @@ public class MatchFinder
     {
         HashSet<Tile> matches = new HashSet<Tile>();
 
+        HorizontalSearch(matches, board);
+        VerticalSearch(matches, board);
+
+        return matches;
+    }
+
+    public void HorizontalSearch(HashSet<Tile> matches, Board board)
+    {
         for (int r = 0; r < board.Rows; r++)
         {
             List<Tile> run = new List<Tile>();
@@ -36,15 +44,17 @@ public class MatchFinder
             if (run.Count >= 3)
                 matches.UnionWith(run);
         }
-        
-        // Dikey tarama (sütun sütun, yukarıdan aşağı)
-        for (int c = 0; c < board.Cols; c++)      // ← değişti: dışta c var
-        {
-            List<Tile> run = new List<Tile>();    // ← her yeni sütun için boş liste
+    }
 
-            for (int r = 0; r < board.Rows; r++)  // ← değişti: içte r var
+    public void VerticalSearch(HashSet<Tile> matches, Board board)
+    {
+        for (int c = 0; c < board.Cols; c++)      
+        {
+            List<Tile> run = new List<Tile>();    
+
+            for (int r = 0; r < board.Rows; r++)  
             {
-                Tile tile = board.GetTile(r, c);  // ← aynı kaldı!
+                Tile tile = board.GetTile(r, c); 
 
                 if (tile == null)
                 {
@@ -68,7 +78,5 @@ public class MatchFinder
             if (run.Count >= 3)
                 matches.UnionWith(run);
         }
-
-        return matches;
     }
 }
