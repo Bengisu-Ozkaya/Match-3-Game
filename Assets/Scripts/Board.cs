@@ -1,18 +1,29 @@
 public class Board 
 {
-    private readonly Tile[,] tiles;
-    private readonly System.Random random = new System.Random();
+    private readonly Tile[,] _tiles;
+    private readonly System.Random _random = new System.Random();
 
-    public int Rows => tiles.GetLength(0); //satýr sayýsý
-    public int Cols => tiles.GetLength(1); //sütun sayýsý
+    public int Rows => _tiles.GetLength(0); //satÄ±r sayÄ±sÄ±
+    public int Cols => _tiles.GetLength(1); //sÃ¼tun sayÄ±sÄ±
 
-    public Board(int rows, int cols)
+    public Board(int rows, int cols, bool fillBoard = true)
     {
-        tiles = new Tile[rows, cols];
-        Fill();
+        _tiles = new Tile[rows, cols];
+        
+        if (fillBoard)
+        {
+            Fill();
+        }
     }
+    
 
-    public Tile GetTile(int row, int col) => tiles[row, col];
+    public Tile GetTile(int row, int col) => _tiles[row, col];
+
+    public void SetTile(int row, int col, TileType type)
+    {
+        _tiles[row, col] = new Tile(type, row, col);
+    }
+    
 
     private void Fill()
     {
@@ -24,11 +35,11 @@ public class Board
 
                 do
                 {
-                    randomType = (TileType)random.Next(0, 5);
+                    randomType = (TileType)_random.Next(0, 5);
                 }
                 while (ControlTilesMatch(r, c, randomType));
 
-                tiles[r, c] = new Tile(randomType, r, c);
+                _tiles[r, c] = new Tile(randomType, r, c);
             }
         }
     }
@@ -36,12 +47,12 @@ public class Board
     private bool ControlTilesMatch(int row, int col,TileType type)
     {
         bool horizontal = col >= 2
-        && tiles[row, col - 1].Type == type
-        && tiles[row, col - 2].Type == type;
+        && _tiles[row, col - 1].Type == type
+        && _tiles[row, col - 2].Type == type;
 
         bool vertical = row >= 2
-        && tiles[row - 1, col].Type == type
-        && tiles[row - 2, col].Type == type;
+        && _tiles[row - 1, col].Type == type
+        && _tiles[row - 2, col].Type == type;
 
 
         return horizontal ||vertical;
