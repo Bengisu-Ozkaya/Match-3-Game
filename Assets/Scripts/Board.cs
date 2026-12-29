@@ -1,3 +1,5 @@
+using System;
+
 public class Board 
 {
     private readonly Tile[,] _tiles;
@@ -8,8 +10,13 @@ public class Board
 
     public Board(int rows, int cols, bool fillBoard = true)
     {
+        if (rows <= 0)
+            throw new ArgumentOutOfRangeException(nameof(rows), "Satır sayısı 0'dan büyük olmalıdır.");
+        if (cols <= 0)
+            throw new ArgumentOutOfRangeException(nameof(cols), "Sütun sayısı 0'dan büyük olmalıdır.");
+
         _tiles = new Tile[rows, cols];
-        
+
         if (fillBoard)
         {
             Fill();
@@ -17,7 +24,16 @@ public class Board
     }
     
 
-    public Tile GetTile(int row, int col) => _tiles[row, col];
+    public Tile GetTile(int row, int col)
+    {
+        if (!IsInBounds(row, col))
+        {
+            throw new ArgumentOutOfRangeException("Girilen değerler sınırlar içerisinde olmalıdır.");
+
+            
+        }
+        return _tiles[row, col];
+    }
 
     public void SetTile(int row, int col, TileType type)
     {
@@ -56,5 +72,10 @@ public class Board
 
 
         return horizontal ||vertical;
+    }
+    
+    public bool IsInBounds(int row, int col)
+    {
+        return row >= 0 && row < Rows && col >= 0 && col < Cols;
     }
 }

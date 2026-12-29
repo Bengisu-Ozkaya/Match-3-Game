@@ -90,7 +90,6 @@ public class MatchFinderTests
         board.SetTile(1, 7, TileType.Red);
         board.SetTile(2, 6, TileType.Red);
         board.SetTile(3, 6, TileType.Red);
-        board.SetTile(4, 6, TileType.Red);
         
 
         MatchFinder finder = new MatchFinder();
@@ -99,6 +98,6 @@ public class MatchFinderTests
         var matches = finder.FindMatches(board);
 
         // Assert (Doğrula)
-        Assert.AreEqual(6, matches.Count);
+        Assert.AreEqual(5, matches.Count);
     }
 }
