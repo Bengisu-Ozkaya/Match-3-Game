@@ -4,14 +4,20 @@ using UnityEngine;
 public class GridTest : MonoBehaviour
 {
     [SerializeField] private BoardView boardView;
+    
+    [SerializeField] private InputHandler inputHandler;
+    private Board _board;
+    private MatchFinder _matchFinder = new MatchFinder();
+    
     void Start()
     {
         var random = new System.Random();
 
-        Board board = new Board(8, 8);
-        PrintBoard(board);
-
-        boardView.Show(board);
+        _board = new Board(8, 8);
+        boardView.Show(_board);
+        
+        inputHandler.Initialize(_board.Rows, _board.Cols);
+        inputHandler.OnSwipe += HandleSwipe;
     }
     private void PrintBoard(Board board)
     {
@@ -47,5 +53,16 @@ public class GridTest : MonoBehaviour
         }
 
         Debug.Log(output.ToString());
+    }
+    
+    private void HandleSwipe(int r1, int c1, int r2, int c2)
+    {
+        bool swapped = _board.TrySwap(r1, c1, r2, c2, _matchFinder);
+        Debug.Log(swapped ? "Eşleşme oldu!" : "Eşleşme yok, geri alındı!");
+
+        if (swapped)
+        {
+            boardView.Refresh(_board);
+        }
     }
 }

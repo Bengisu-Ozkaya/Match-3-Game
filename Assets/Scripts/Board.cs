@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 
 public class Board 
 {
@@ -74,8 +75,62 @@ public class Board
         return horizontal ||vertical;
     }
     
-    public bool IsInBounds(int row, int col)
+    bool IsInBounds(int row, int col)
     {
         return row >= 0 && row < Rows && col >= 0 && col < Cols;
+    }
+
+    public bool AreAdjacent(int r1, int c1, int r2, int c2)
+    {
+        //Boardın sınırları içerisindeler mi
+        if (!IsInBounds(r1, c1) || !IsInBounds(r2, c2))
+            return false;
+        
+        //Değiştirmek istenenler birbirlerine komşu mu
+        return Math.Abs(r1 - r2) + Math.Abs(c1 - c2) == 1;
+    }
+
+    public void SwapTiles(int r1, int c1, int r2, int c2)
+    {
+        if (AreAdjacent(r1, c1, r2, c2))
+        {
+            //Taşların yelerini değiştir
+            Tile temp = _tiles[r1, c1];
+            _tiles[r1, c1] = _tiles[r2, c2];
+            _tiles[r2, c2] = temp;
+            
+            //Taşların konumunu güncelle
+            _tiles[r1, c1]?.SetPosition(r1, c1);
+            _tiles[r2, c2]?.SetPosition(r2, c2);
+        }
+    }
+
+    public bool TrySwap(int r1, int c1, int r2, int c2, MatchFinder matchFinder)
+    {
+        // Kareler komşu mu diye kontrol et
+        if (AreAdjacent(r1,c1,r2,c2))
+        {
+            //Değişritilmek istenen karelerin yerini değiştir
+            SwapTiles(r1,c1,r2,c2);
+            
+            HashSet<Tile> matchSet = matchFinder.FindMatches(board: this);
+
+            if (matchSet != null && matchSet.Count > 0)
+            {
+                //Yer değişince eşleşme bulundu
+                return true;
+            }
+            else
+            {
+                //Yer değiştirmede eşleşme bulunamadı geri eski yerlerine dönsün
+                SwapTiles(r1, c1, r2, c2);
+                return false;
+            }
+        }
+        else
+        {
+            //Komşu değiller veya sınırların dışında
+            return false;
+        }
     }
 }
