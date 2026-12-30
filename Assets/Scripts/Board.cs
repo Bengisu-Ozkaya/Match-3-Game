@@ -40,7 +40,55 @@ public class Board
     {
         _tiles[row, col] = new Tile(type, row, col);
     }
-    
+
+    public void ClearMatches(HashSet<Tile> matches)
+    {
+        if (matches == null) return;
+
+        foreach (var tile in matches)
+        {
+            _tiles[tile.Row, tile.Col] = null;
+        }
+    }
+
+    public void CollapseColumns()
+    {
+        for (int c = 0; c < Cols; c++)
+        {
+            int writeRow = Rows - 1;
+
+            for (int r = Rows - 1; r >= 0; r--)
+            {
+                Tile tile = _tiles[r, c];
+                if (tile != null)
+                {
+                    if (r != writeRow)
+                    {
+                        _tiles[writeRow, c] = tile;
+                        _tiles[r, c] = null;
+                        tile.SetPosition(writeRow, c);
+                    }
+
+                    writeRow--;
+                }
+            }
+        }
+    }
+
+    public void RefillEmpty()
+    {
+        for (int r = 0; r < Rows; r++)
+        {
+            for (int c = 0; c < Cols; c++)
+            {
+                if (_tiles[r, c] == null)
+                {
+                    TileType randomType = (TileType)_random.Next(0, 5);
+                    _tiles[r, c] = new Tile(randomType, r, c);
+                }
+            }
+        }
+    }
 
     private void Fill()
     {

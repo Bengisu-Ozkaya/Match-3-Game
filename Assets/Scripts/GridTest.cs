@@ -58,11 +58,29 @@ public class GridTest : MonoBehaviour
     private void HandleSwipe(int r1, int c1, int r2, int c2)
     {
         bool swapped = _board.TrySwap(r1, c1, r2, c2, _matchFinder);
-        Debug.Log(swapped ? "Eşleşme oldu!" : "Eşleşme yok, geri alındı!");
-
-        if (swapped)
+        if (!swapped)
         {
-            boardView.Refresh(_board);
+            Debug.Log("Eşleşme yok, geri alındı!");
+            return;
         }
+
+        int chainStep = 0;
+
+        while (true)
+        {
+            var matches = _matchFinder.FindMatches(_board);
+            if (matches.Count == 0)
+                break;
+
+            chainStep++;
+            int gainedScore = matches.Count * 10 * chainStep;
+            Debug.Log($"Zincir x{chainStep}: {matches.Count} taş patladı! (+{gainedScore} puan)");
+
+            _board.ClearMatches(matches);
+            _board.CollapseColumns();
+            _board.RefillEmpty();
+        }
+
+        boardView.Refresh(_board);
     }
 }
