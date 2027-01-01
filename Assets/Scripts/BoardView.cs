@@ -1,9 +1,14 @@
+using System.Collections;
 using UnityEngine;
 
 public class BoardView : MonoBehaviour
 {
+    [SerializeField] private BoardController boardController;
+    
     [SerializeField] private SpriteRenderer tilePrefab;
     private SpriteRenderer[,] _tileViews;
+    
+    [SerializeField] private float swapDuration = 0.4f;
 
     public void Show(Board board)
     {
@@ -62,5 +67,44 @@ public class BoardView : MonoBehaviour
                 }
             }
         }
+    }
+    
+    private void OnEnable()
+    {
+        boardController.OnBoardUpdated += Refresh;
+    }
+
+    private void OnDisable()
+    {
+        boardController.OnBoardUpdated -= Refresh;
+    }
+
+    public IEnumerator AnimateSwap(int r1, int c1, int r2, int c2)
+    {
+        //Yer değiştirecek iki taşın başlangıç konumları
+        Transform tileA = _tileViews[r1, c1].transform;
+        Transform tileB = _tileViews[r2, c2].transform;
+
+        Vector3 posA = tileA.position;
+        Vector3 posB = tileB.position;
+        
+        float elapsed = 0f; //Animasyon başlayalı kaç saniye geçtiğini tutar
+        while (elapsed < swapDuration)
+        {
+            elapsed += Time.deltaTime; //bir önceki kareden bu yana geçen zaman
+            float t = Mathf.Clamp01(elapsed / swapDuration); //Animasyonun yüzde kaçında olduğunu tutuyor
+
+            //posA -> posB konumuna
+            //posB -> posA konumuna
+            //Yavaşça kayması
+            tileA.position = Vector3.Lerp(posA, posB, t);
+            tileB.position = Vector3.Lerp(posB, posA, t);
+
+            yield return null; // Bu karelik iş bitti, ekranı çiz ve bir sonraki karede kalınan yerden devam et
+        }
+        
+        //Animasyon bittiğinde iki kareyi yerlerine geri konumlandır.
+        tileA.position = posA;
+        tileB.position = posB;
     }
 }

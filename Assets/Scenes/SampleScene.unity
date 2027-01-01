@@ -341,6 +341,66 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &713234966
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 713234969}
+  - component: {fileID: 713234968}
+  - component: {fileID: 713234967}
+  m_Layer: 0
+  m_Name: BoardController
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &713234967
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 713234966}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 323134d1b9238de4786c69f4d4edd8f1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  minSwipeDistance: 0.3
+--- !u!114 &713234968
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 713234966}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63cb6494612401646afef8d6fe11a195, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  boardView: {fileID: 934850578}
+  inputHandler: {fileID: 713234967}
+--- !u!4 &713234969
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 713234966}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.28211513, y: 4.7374597, z: -0.102077134}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &798138432
 GameObject:
   m_ObjectHideFlags: 0
@@ -351,13 +411,14 @@ GameObject:
   m_Component:
   - component: {fileID: 798138434}
   - component: {fileID: 798138433}
+  - component: {fileID: 798138435}
   m_Layer: 0
   m_Name: GameObject
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &798138433
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -371,6 +432,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   boardView: {fileID: 934850578}
+  inputHandler: {fileID: 798138435}
 --- !u!4 &798138434
 Transform:
   m_ObjectHideFlags: 0
@@ -386,6 +448,19 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &798138435
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 798138432}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 323134d1b9238de4786c69f4d4edd8f1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  minSwipeDistance: 0.3
 --- !u!1 &934850577
 GameObject:
   m_ObjectHideFlags: 0
@@ -415,6 +490,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5fffdd556fc8edf428409db4f668cee2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  boardController: {fileID: 713234968}
   tilePrefab: {fileID: 8469970537068284031, guid: 49d623b82e193404ea958d17ba956511, type: 3}
 --- !u!4 &934850579
 Transform:
@@ -439,3 +515,4 @@ SceneRoots:
   - {fileID: 619394802}
   - {fileID: 798138434}
   - {fileID: 934850579}
+  - {fileID: 713234969}
