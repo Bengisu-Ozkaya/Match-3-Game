@@ -14,6 +14,8 @@ public class BoardController : MonoBehaviour
 {
     public BoardState CurrentState { get; private set; } = BoardState.Idle;
     
+    public ScoreManager ScoreManager { get; } = new ScoreManager();
+    
     public event Action<BoardState> OnStateChanged;
     public event Action<Board> OnBoardUpdated;
     
@@ -74,8 +76,8 @@ public class BoardController : MonoBehaviour
                 break;
 
             chainStep++;
-            int gainedScore = matches.Count * 10 * chainStep;
-            Debug.Log($"Zincir x{chainStep}: {matches.Count} taş patladı! (+{gainedScore} puan)");
+            ScoreManager.AddMatchScore(matches.Count, chainStep);
+            Debug.Log($"Zincir x{chainStep}: {matches.Count} taş patladı! Toplam Skor: {ScoreManager.Score}");
 
             SetState(BoardState.Clearing);
             yield return StartCoroutine(boardView.AnimateClear(matches)); //önce küçülsün!
@@ -90,5 +92,11 @@ public class BoardController : MonoBehaviour
         }
 
         SetState(BoardState.Idle);
+    }
+    
+    private void OnDestroy()
+    {
+        if (inputHandler != null)
+            inputHandler.OnSwipe -= HandleSwipe;
     }
 }

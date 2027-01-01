@@ -59,10 +59,14 @@ public class BoardView : MonoBehaviour
 
     public void Refresh(Board board)
     {
+        if (_tileViews == null) return;
+        
         for (int r = 0; r < board.Rows; r++)
         {
             for (int c = 0; c < board.Cols; c++)
             {
+                if (_tileViews[r, c] == null) continue;
+                
                 if(board.GetTile(r, c) == null){
                     _tileViews[r, c].enabled = false;
                 }

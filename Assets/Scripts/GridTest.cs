@@ -83,4 +83,10 @@ public class GridTest : MonoBehaviour
 
         boardView.Refresh(_board);
     }
+    
+    private void OnDestroy()
+    {
+        if (inputHandler != null)
+            inputHandler.OnSwipe -= HandleSwipe;
+    }
 }

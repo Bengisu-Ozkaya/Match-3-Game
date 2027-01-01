@@ -38,6 +38,9 @@ public class Board
 
     public void SetTile(int row, int col, TileType type)
     {
+        if (!IsInBounds(row, col))
+            throw new ArgumentOutOfRangeException("Girilen değerler sınırlar içerisinde olmalıdır.");
+        
         _tiles[row, col] = new Tile(type, row, col);
     }
 
@@ -47,6 +50,7 @@ public class Board
 
         foreach (var tile in matches)
         {
+            if (tile == null) continue;
             _tiles[tile.Row, tile.Col] = null;
         }
     }

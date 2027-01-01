@@ -3,6 +3,7 @@ using UnityEngine;
 
 public class InputHandler : MonoBehaviour
 {
+    private Camera _mainCamera;
     public event Action<int, int, int, int> OnSwipe;
 
     [SerializeField] private float minSwipeDistance = 0.3f;
@@ -18,13 +19,15 @@ public class InputHandler : MonoBehaviour
     {
         _rows = rows;
         _cols = cols;
+        
+        _mainCamera = Camera.main;
     }
 
     private void Update()
     {
         if (Input.GetMouseButtonDown(0))
         {
-            _startWorldPos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+            _startWorldPos = GetWorldPosition();
             _startCol = Mathf.RoundToInt(_startWorldPos.x);
             _startRow = _rows - 1 - Mathf.RoundToInt(_startWorldPos.y);
 
@@ -69,7 +72,17 @@ public class InputHandler : MonoBehaviour
                 }
             }
 
-            OnSwipe?.Invoke(_startRow, _startCol, targetRow, targetCol);
+            if (targetRow >= 0 && targetRow < _rows && targetCol >= 0 && targetCol < _cols)
+            {
+                OnSwipe?.Invoke(_startRow, _startCol, targetRow, targetCol);
+            }
         }
+    }
+    
+    private Vector2 GetWorldPosition()
+    {
+        Vector3 screenPos = Input.mousePosition;
+        screenPos.z = -_mainCamera.transform.position.z;
+        return _mainCamera.ScreenToWorldPoint(screenPos);
     }
 }
