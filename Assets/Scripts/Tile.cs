@@ -6,6 +6,15 @@ public enum TileType
     Yellow,
     Orange
 }
+
+public enum BoosterType
+{
+    None,
+    RocketHorizontal, //satıdaki tüm taşlar
+    RocketVertical, // sütundaki tüm taşlar
+    Bomb, //L veya T şekli
+    ColorBomb //Tahtada aynı renkteki (tipteki) tüm taşlar
+}
 public class Tile 
 {
     public TileType Type { get; private set; }
@@ -16,6 +25,13 @@ public class Tile
     {
         Row = row;
         Col = col;
+    }
+    
+    public BoosterType Booster { get; private set; } = BoosterType.None;
+
+    public void SetBooster(BoosterType booster)
+    {
+        Booster = booster;
     }
 
     public Tile(TileType type, int row, int col)

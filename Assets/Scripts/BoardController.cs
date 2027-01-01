@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 public enum BoardState
@@ -24,6 +25,15 @@ public class BoardController : MonoBehaviour
     
     private Board _board;
     private MatchFinder _matchFinder = new MatchFinder();
+    
+    private readonly Dictionary<BoosterType, IBoosterEffect> _boosterEffects =
+        new Dictionary<BoosterType, IBoosterEffect>
+        {
+            { BoosterType.RocketHorizontal, new RocketEffect(true) },
+            { BoosterType.RocketVertical, new RocketEffect(false) },
+            { BoosterType.Bomb, new BombEffect() },
+            { BoosterType.ColorBomb, new ColorBombEffect() }
+        };
     
     void Start()
     {
@@ -74,6 +84,9 @@ public class BoardController : MonoBehaviour
             var matches = _matchFinder.FindMatches(_board);
             if (matches.Count == 0)
                 break;
+            
+            var spawns = _matchFinder.FindBoosterSpawns(_board);
+            ExpandWithBoosters(matches);
 
             chainStep++;
             ScoreManager.AddMatchScore(matches.Count, chainStep);
@@ -82,6 +95,11 @@ public class BoardController : MonoBehaviour
             SetState(BoardState.Clearing);
             yield return StartCoroutine(boardView.AnimateClear(matches)); //önce küçülsün!
             _board.ClearMatches(matches);
+            foreach (var spawn in spawns)
+            {
+                _board.SetTile(spawn.Row, spawn.Col, spawn.TileType);
+                _board.GetTile(spawn.Row, spawn.Col).SetBooster(spawn.Booster);
+            }
             OnBoardUpdated?.Invoke(_board);
 
             SetState(BoardState.Collapsing);
@@ -92,6 +110,31 @@ public class BoardController : MonoBehaviour
         }
 
         SetState(BoardState.Idle);
+    }
+    
+    private void ExpandWithBoosters(HashSet<Tile> matches)
+    {
+        Queue<Tile> queue = new Queue<Tile>(matches);
+
+        while (queue.Count > 0)
+        {
+            Tile tile = queue.Dequeue();
+            if (tile == null || tile.Booster == BoosterType.None)
+                continue;
+
+            if (_boosterEffects.TryGetValue(tile.Booster, out IBoosterEffect effect))
+            {
+                var extra = effect.GetAffectedTiles(_board, tile.Row, tile.Col, tile.Type);
+                foreach (var e in extra)
+                {
+                    // HashSet.Add yalnızca daha önce eklenmemişse true döner -> sonsuz döngü olmaz!
+                    if (matches.Add(e))
+                    {
+                        queue.Enqueue(e);
+                    }
+                }
+            }
+        }
     }
     
     private void OnDestroy()

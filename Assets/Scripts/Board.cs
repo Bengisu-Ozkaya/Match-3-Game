@@ -127,7 +127,7 @@ public class Board
         return horizontal ||vertical;
     }
     
-    bool IsInBounds(int row, int col)
+    public bool IsInBounds(int row, int col)
     {
         return row >= 0 && row < Rows && col >= 0 && col < Cols;
     }

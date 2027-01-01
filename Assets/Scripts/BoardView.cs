@@ -55,6 +55,28 @@ public class BoardView : MonoBehaviour
                 view.color = new Color(1f, 0.5f, 0f); 
                 break;
         }
+        
+        BoosterType booster = board.GetTile(r, c).Booster;
+        switch (booster)
+        {
+            case BoosterType.RocketHorizontal:
+                view.transform.localScale = new Vector3(_defaultTileScale.x * 1.08f, _defaultTileScale.y * 0.55f, 1f);
+                break;
+            case BoosterType.RocketVertical:
+                view.transform.localScale = new Vector3(_defaultTileScale.x * 0.55f, _defaultTileScale.y * 1.08f, 1f);
+                break;
+            case BoosterType.Bomb:
+                view.transform.localScale = _defaultTileScale * 1.08f;
+                view.color *= 0.6f; // daha koyu ton
+                break;
+            case BoosterType.ColorBomb:
+                view.transform.localScale = _defaultTileScale * 0.85f;
+                view.color = Color.white; // parlak beyaz
+                break;
+            default:
+                view.transform.localScale = _defaultTileScale;
+                break;
+        }
     }
 
     public void Refresh(Board board)
