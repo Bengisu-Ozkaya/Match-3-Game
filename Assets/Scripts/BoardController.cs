@@ -62,6 +62,8 @@ public class BoardController : MonoBehaviour
             SetState(BoardState.Idle);
             yield break;
         }
+        
+        OnBoardUpdated?.Invoke(_board);
 
         int chainStep = 0;
 
@@ -76,9 +78,9 @@ public class BoardController : MonoBehaviour
             Debug.Log($"Zincir x{chainStep}: {matches.Count} taş patladı! (+{gainedScore} puan)");
 
             SetState(BoardState.Clearing);
+            yield return StartCoroutine(boardView.AnimateClear(matches)); //önce küçülsün!
             _board.ClearMatches(matches);
             OnBoardUpdated?.Invoke(_board);
-            yield return new WaitForSeconds(0.2f);
 
             SetState(BoardState.Collapsing);
             _board.CollapseColumns();

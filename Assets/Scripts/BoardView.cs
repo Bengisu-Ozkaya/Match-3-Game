@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class BoardView : MonoBehaviour
@@ -8,10 +9,14 @@ public class BoardView : MonoBehaviour
     [SerializeField] private SpriteRenderer tilePrefab;
     private SpriteRenderer[,] _tileViews;
     
-    [SerializeField] private float swapDuration = 0.4f;
+    private Vector3 _defaultTileScale;
+    
+    [SerializeField] private float swapDuration = 0.4f; //yer değiştirme animasyon süresi
+    [SerializeField] private float clearDuration = 0.25f; //patlama efekti süresi
 
     public void Show(Board board)
     {
+        _defaultTileScale = tilePrefab.transform.localScale;
         _tileViews = new SpriteRenderer[board.Rows, board.Cols];
         
         for (int r = 0; r < board.Rows; r++)
@@ -106,5 +111,28 @@ public class BoardView : MonoBehaviour
         //Animasyon bittiğinde iki kareyi yerlerine geri konumlandır.
         tileA.position = posA;
         tileB.position = posB;
+    }
+
+    public IEnumerator AnimateClear(HashSet<Tile> matches)
+    {
+        float elapsed = 0f;
+
+        while (elapsed < clearDuration)
+        {
+            elapsed += Time.deltaTime;
+            float t = Mathf.Clamp01(elapsed / clearDuration);
+            Vector3 scale = Vector3.Lerp(_defaultTileScale, Vector3.zero, t);
+            foreach (var tile in matches)
+            {
+                _tileViews[tile.Row, tile.Col].transform.localScale = scale;
+            }
+            
+            yield return null;
+        }
+        
+        foreach (var tile in matches)
+        {
+            _tileViews[tile.Row, tile.Col].transform.localScale = _defaultTileScale;
+        }
     }
 }
