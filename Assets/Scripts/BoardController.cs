@@ -86,7 +86,7 @@ public class BoardController : MonoBehaviour
             _board.CollapseColumns();
             _board.RefillEmpty();
             OnBoardUpdated?.Invoke(_board);
-            yield return new WaitForSeconds(0.25f);
+            yield return StartCoroutine(boardView.AnimateCollapse(matches));
         }
 
         SetState(BoardState.Idle);

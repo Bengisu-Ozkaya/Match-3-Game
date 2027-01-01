@@ -492,6 +492,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   boardController: {fileID: 713234968}
   tilePrefab: {fileID: 8469970537068284031, guid: 49d623b82e193404ea958d17ba956511, type: 3}
+  swapDuration: 0.4
+  clearDuration: 0.4
 --- !u!4 &934850579
 Transform:
   m_ObjectHideFlags: 0

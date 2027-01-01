@@ -12,7 +12,8 @@ public class BoardView : MonoBehaviour
     private Vector3 _defaultTileScale;
     
     [SerializeField] private float swapDuration = 0.4f; //yer değiştirme animasyon süresi
-    [SerializeField] private float clearDuration = 0.25f; //patlama efekti süresi
+    [SerializeField] private float clearDuration = 0.4f; //patlama efekti süresi
+    [SerializeField] private float collapseDuration = 0.4f; //yeniden oluşup yerlerine gelme süresi
 
     public void Show(Board board)
     {
@@ -133,6 +134,55 @@ public class BoardView : MonoBehaviour
         foreach (var tile in matches)
         {
             _tileViews[tile.Row, tile.Col].transform.localScale = _defaultTileScale;
+        }
+    }
+
+    public IEnumerator AnimateCollapse(HashSet<Tile> clearedMatches)
+    {
+        Dictionary<int, int> maxRowByCol = new Dictionary<int, int>();
+
+        foreach (var tile in clearedMatches)
+        {
+            if (!maxRowByCol.ContainsKey(tile.Col) || tile.Row > maxRowByCol[tile.Col])
+            {
+                maxRowByCol[tile.Col] = tile.Row;
+            }
+        }
+
+        List<Transform> fallingTiles = new List<Transform>();
+        List<Vector3> targetPositions = new List<Vector3>();
+
+        foreach (var pair in maxRowByCol)
+        {
+            int col = pair.Key;
+            int maxRow = pair.Value;
+
+            for (int r = 0; r <= maxRow; r++)
+            {
+                Transform t = _tileViews[r, col].transform;
+                fallingTiles.Add(t);
+                targetPositions.Add(t.position);
+            }
+        }
+
+        float elapsed = 0f;
+        while (elapsed < collapseDuration)
+        {
+            elapsed += Time.deltaTime;
+            float progress = Mathf.Clamp01(elapsed / collapseDuration);
+
+            for (int i = 0; i < fallingTiles.Count; i++)
+            {
+                Vector3 startPos = targetPositions[i] + Vector3.up * 0.8f;
+                fallingTiles[i].position = Vector3.Lerp(startPos, targetPositions[i], progress);
+            }
+
+            yield return null;
+        }
+
+        for (int i = 0; i < fallingTiles.Count; i++)
+        {
+            fallingTiles[i].position = targetPositions[i];
         }
     }
 }
